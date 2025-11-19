@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+    ==================================================
+    SEO & METADATA OPTIMIZATION 
+    ==================================================
+    -->
+    <title>Barax Clothing | Modern Apparel & Streetwear Store</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Primary Meta Tags -->
+    <meta name="description" content="Discover Barax Clothing: high-quality modern apparel and exclusive streetwear for the contemporary individual. Shop Tees, Hoodies, and accessories.">
+    <meta name="keywords" content="Barax Clothing, streetwear, modern apparel, hoodies, t-shirts, caps, South Africa fashion, online clothing store">
+    <link rel="canonical" href="http://www.baraxclothing.com/"> <!-- Use your real domain here -->
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://www.baraxclothing.com/">
+    <meta property="og:title" content="Barax Clothing | Modern Apparel & Streetwear Store">
+    <meta property="og:description" content="Discover Barax Clothing: high-quality modern apparel and exclusive streetwear for the contemporary individual. Shop Tees, Hoodies, and accessories.">
+    <meta property="og:image" content="https://placehold.co/1200x630/2d3748/f7fafc?text=BARAX+CLOTHING+STORE">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="http://www.baraxclothing.com/">
+    <meta property="twitter:title" content="Barax Clothing | Modern Apparel & Streetwear Store">
+    <meta property="twitter:description" content="Discover Barax Clothing: high-quality modern apparel and exclusive streetwear for the contemporary individual. Shop Tees, Hoodies, and accessories.">
+    <meta property="twitter:image" content="https://placehold.co/1200x630/2d3748/f7fafc?text=BARAX+CLOTHING+STORE">
+
+    <!-- JSON-LD Structured Data for Products and Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Barax Clothing",
+      "url": "http://www.baraxclothing.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "http://www.baraxclothing.com/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Featured Clothing Collection",
+      "itemListElement": [
+        {
+          "@type": "Product",
+          "name": "Barax Doperman Tee",
+          "image": "https://placehold.co/600x600/1f2937/d1d5db?text=DOPERMAN+TEE",
+          "description": "High-quality graphic T-shirt with the exclusive Doperman design.",
+          "sku": "TEE001",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "ZAR",
+            "price": "600.00",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Barax Different Hoodie",
+          "image": "https://placehold.co/600x600/2d3748/f7fafc?text=DIFFERENT+HOODIE",
+          "description": "Premium comfort hoodie featuring the unique 'Different' branding.",
+          "sku": "HOOD002",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "ZAR",
+            "price": "950.00",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+        // ... (You would list all 8 products here for full SEO benefit)
+      ]
+    }
+    </script>
+    
+    <!-- Load Tailwind CSS from CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#1a202c',
+                        'secondary-dark': '#2d3748',
+                        'accent-indigo': '#6366f1',
+                        'card-blue': '#3B82F6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar fixed top-0 right-0 h-full w-full sm:w-96 bg-gray-800 shadow-2xl z-[100] p-6 flex flex-col">
+        <div class="flex justify-between items-center pb-4 border-b border-gray-700">
+            <h2 class="text-3xl font-bold text-white">Your Cart</h2>
+            <button id="close-cart-button" type="button" title="Close cart" aria-label="Close cart" class="text-gray-400 hover:text-white transition duration-300">
+                <!-- Close icon (X) -->
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                <span class="sr-only">Close cart</span>
+            </button>
+        </div>
+        <div id="cart-items-container" class="flex-grow overflow-y-auto space-y-4 py-4">
+            <!-- Cart Items will be injected here by JavaScript -->
+            <p class="text-center text-gray-400 mt-10" id="empty-cart-message">Your cart is empty.</p>
+        </div>
+        <div class="pt-4 border-t border-gray-700">
+            <!-- Grand Total is now purely the Subtotal -->
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-2xl font-extrabold text-white">Total:</span>
+                <span id="cart-grand-total" class="text-3xl font-extrabold text-indigo-400">R 0.00</span>
+            </div>
+            <button id="checkout-button" class="w-full bg-accent-indigo text-white py-3 rounded-xl font-bold shadow-lg hover:bg-indigo-700 transition-colors duration-300 disabled:opacity-50" disabled>
+                Add items to proceed
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CHECKOUT MODAL (Card Payment Only) -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-70 z-[110] hidden flex items-center justify-center p-4">
+        <div class="bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl max-w-lg w-full text-left transform scale-95 transition-transform duration-300 ease-out border-t-4 border-accent-indigo">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+                <h3 class="text-3xl font-extrabold text-white flex items-center space-x-3">
+                    <!-- Credit Card Icon -->
+                    <svg class="w-8 h-8 text-card-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                    <span>Secure Payment</span>
+                </h3>
+                <button id="close-checkout-button" class="text-gray-400 hover:text-white transition duration-300" title="Close checkout" aria-label="Close checkout">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <span class="sr-only">Close checkout</span>
+                </button>
+            </div>
+
+            <!-- Total Summary (No delivery charge included) -->
+            <div class="mb-6 p-4 bg-gray-700 rounded-lg flex justify-between items-center shadow-md">
+                <span class="text-xl font-bold text-white">Total Payable:</span>
+                <span id="modal-grand-total" class="text-4xl font-extrabold text-indigo-400">R 0.00</span>
+            </div>
+
+            <!-- Card Payment Form -->
+            <div id="content-card" class="space-y-4">
+                <input type="text" id="card-name" placeholder="Cardholder Name" class="w-full bg-gray-700 text-white p-3 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-card-blue" required>
+                <input type="text" id="card-number" placeholder="Card Number (XXXX XXXX XXXX XXXX)" maxlength="19" class="w-full bg-gray-700 text-white p-3 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-card-blue" required>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" class="bg-gray-700 text-white p-3 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-card-blue" required>
+                    <input type="text" id="card-cvv" placeholder="CVV (e.g. 123)" maxlength="4" class="bg-gray-700 text-white p-3 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-card-blue" required>
+                </div>
+                <div id="card-message" class="text-sm text-center font-medium h-4 text-red-400"></div>
+                <button id="pay-by-card-button" class="w-full bg-card-blue text-white py-3 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors duration-300 shadow-xl disabled:opacity-50">
+                    <span id="card-button-text">Pay R 0.00</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Generic Message Modal (Success/Failure) -->
+    <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-70 z-[120] hidden flex items-center justify-center p-4">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl max-w-sm w-full text-center">
+            <svg id="message-icon" class="w-16 h-16 mx-auto mb-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <h3 id="message-title" class="text-2xl font-bold mb-3 text-white">Success!</h3>
+            <p id="message-text" class="text-gray-300 mb-6">Your payment was successful and your order is confirmed.</p>
+            <button id="close-message-button" class="w-full bg-indigo-500 text-white py-3 rounded-lg font-semibold hover:bg-indigo-600 transition-colors duration-300">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Main Content -->
+    <header class="sticky w-full z-50 bg-gray-900 bg-opacity-90 backdrop-blur-md shadow-xl border-b border-gray-700 sticky-top">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-extrabold text-white tracking-wider">BARAX</a>
+            <div class="hidden md:flex space-x-8 text-gray-400 font-medium">
+                <a href="#home" class="hover:text-white transition duration-300">Home</a>
+                <a href="#shop" class="hover:text-white transition duration-300">Shop</a>
+                <a href="#about" class="hover:text-white transition duration-300">About</a>
+                <a href="#contact" class="hover:text-white transition duration-300">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="cart-button" class="text-white hover:text-indigo-400 transition duration-300 relative focus:outline-none">
+                    <!-- Shopping Cart Icon -->
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-indigo-500 text-white text-xs font-bold rounded-full h-4 w-4 flex items-center justify-center">0</span>
+                </button>
+                <button id="mobile-menu-button" type="button" title="Open mobile menu" aria-label="Open mobile menu" class="md:hidden text-white focus:outline-none">
+                    <!-- Hamburger Menu Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 bg-opacity-90">
+            <a href="#home" class="block py-2 px-4 text-sm hover:bg-gray-700 transition duration-300">Home</a>
+            <a href="#shop" class="block py-2 px-4 text-sm hover:bg-gray-700 transition duration-300">Shop</a>
+            <a href="#about" class="block py-2 px-4 text-sm hover:bg-gray-700 transition duration-300">About</a>
+            <a href="#contact" class="block py-2 px-4 text-sm hover:bg-gray-700 transition duration-300">Contact</a>
+        </div>
+    </header>
+
+    <main class="mt-0">
+        
+        <!-- Hero Section -->
+        <section id="home" class="hero-section relative bg-cover bg-center h-[85vh] flex items-center justify-center text-center p-4">
+            <!-- background-image moved to styles.css -->
+            <div class="absolute inset-0 bg-black opacity-50"></div>
+            <div class="relative z-10">
+               
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-snug drop-shadow-lg">Elevate Your Style with Barax Clothing</h1>
+                <p class="mt-4 text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto font-light">Discover modern, high-quality apparel designed for the contemporary individual.</p>
+                <a href="#shop" class="mt-10 inline-block px-10 py-4 bg-accent-indigo text-white text-lg font-semibold rounded-full shadow-2xl hover:bg-indigo-700 transform hover:scale-[1.02] transition-all duration-300 ease-out">Shop Now</a>
+            </div>
+        </section>
+
+        <!-- Shop Section -->
+        <section id="shop" class="py-20 bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-extrabold text-center mb-16 text-white border-b-2 border-indigo-500 inline-block px-4 pb-2 mx-auto">Featured Collection</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Product Card 1 -->
+                    <div data-product-id="1" data-name="Barax Doperman Tee" data-price="600" data-img-url="https://placehold.co/600x600/1f2937/d1d5db?text=DOPERMAN+TEE" class="product-card bg-gray-700 rounded-xl overflow-hidden shadow-xl ring-1 ring-gray-600 transform transition-transform duration-300 hover:scale-[1.03] hover:shadow-indigo-500/30">
+                        <img src="doberman.jfif" alt="Exclusive Barax Doperman graphic t-shirt" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Barax Doperman Tee</h3>
+                            <p class="text-gray-400 text-lg font-bold">R 600.00</p>
+                            <button class="add-to-cart-btn mt-4 w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors duration-300 shadow-md">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 2 -->
+                    <div data-product-id="2" data-name="Barax Different Hoodie" data-price="950" data-img-url="https://placehold.co/600x600/2d3748/f7fafc?text=DIFFERENT+HOODIE" class="product-card bg-gray-700 rounded-xl overflow-hidden shadow-xl ring-1 ring-gray-600 transform transition-transform duration-300 hover:scale-[1.03] hover:shadow-indigo-500/30">
+                        <img src="barax different.jfif" alt="Premium Barax 'Different' logo hoodie" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Barax Different Hoodie</h3>
+                            <p class="text-gray-400 text-lg font-bold">R 950.00</p>
+                            <button class="add-to-cart-btn mt-4 w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors duration-300 shadow-md">Add to Cart</button>
+                        </div>
+                    </div>
+                   
+                    <!-- Product Card 3 -->
+                    <div data-product-id="3" data-name="Nude Brown Red Rose Tee" data-price="500" data-img-url="https://placehold.co/600x600/374151/e5e7eb?text=NUDE+BROWN+ROSE" class="product-card bg-gray-700 rounded-xl overflow-hidden shadow-xl ring-1 ring-gray-600 transform transition-transform duration-300 hover:scale-[1.03] hover:shadow-indigo-500/30">
+                        <img src="nude brown red rose.jfif" alt="Nude brown t-shirt with red rose graphic" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Barax Nude Brown Rose</h3>
+                            <p class="text-gray-400 text-lg font-bold">R 500.00</p>
+                            <button class="add-to-cart-btn mt-4 w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors duration-300 shadow-md">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 4 -->
+                    <div data-product-id="4" data-name="Barax Strawberry Tee" data-price="500" data-img-url="https://placehold.co/600x600/4b5563/f9fafb?text=STRAWBERRY+TEE" class="product-card bg-gray-700 rounded-xl overflow-hidden shadow-xl ring-1 ring-gray-600 transform transition-transform duration-300 hover:scale-[1.03] hover:shadow-indigo-500/30">
+                        <img src="strawberry.jfif" alt="White t-shirt with Barax strawberry design" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Barax Strawberry Tee</h3>
+                            <p class="text-gray-400 text-lg font-bold">R 500.00</p>
+                            <button class="add-to-cart-btn mt-4 w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors duration-300 shadow-md">Add to Cart</button>
+                        </div>
+                    </div>
+                  
+                    <!-- Product Card 5 -->
+                    <div data-product-id="5" data-name="Barax Cap" data-price="190" data-img-url="https://placehold.co/600x600/6b7280/1f2937?text=BARAX+CAP" class="product-card bg-gray-700 rounded-xl overflow-hidden shadow-xl ring-1 ring-gray-600 transform transition-transform duration-300 hover:scale-[1.03] hover:shadow-indigo-500/30">
+                        <img src="barax capp.PNG" alt="Classic black Barax brand baseball cap" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Barax Cap</h3>
+                            <p class="text-gray-400 text-lg font-bold">R 190.00</p>
+                            <button class="add-to-cart-btn mt-4 w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors duration-300 shadow-md">Add to Cart</button>
+                        </div>
+                    </div>
+                  
+                    <!-- Product Card 6 -->
+                    <div data-product-id="6" data-name="Barax Bucket Hat" data-price="290" data-img-url="https://placehold.co/600x600/9ca3af/374151?text=BUCKET+HAT" class="product-card bg-gray-700 rounded-xl overflow-hidden shadow-xl ring-1 ring-gray-600 transform transition-transform duration-300 hover:scale-[1.03] hover:shadow-indigo-500/30">
+                        <img src="barax backet head.PNG" alt="Stylish Barax brand black bucket hat" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Barax Bucket Hat</h3>
+                            <p class="text-gray-400 text-lg font-bold">R 290.00</p>
+                            <button class="add-to-cart-btn mt-4 w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors duration-300 shadow-md">Add to Cart</button>
+                        </div>
+                    </div>
+                  
+                    <!-- Product Card 7 -->
+                    <div data-product-id="7" data-name="Barax Paw Paw Hoodie" data-price="700" data-img-url="paw paw Hoodie.jfi" class="product-card bg-gray-700 rounded-xl overflow-hidden shadow-xl ring-1 ring-gray-600 transform transition-transform duration-300 hover:scale-[1.03] hover:shadow-indigo-500/30">
+                        <img src="paw paw hoodie.jfif" alt="Comfortable Barax Paw Paw graphic hoodie" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Barax Paw Paw Hoodie</h3>
+                            <p class="text-gray-400 text-lg font-bold">R 700.00</p>
+                            <button class="add-to-cart-btn mt-4 w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors duration-300 shadow-md">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 8 -->
+                    <div data-product-id="8" data-name="Barax Fly Cap" data-price="250" data-img-url="https://placehold.co/600x600/334155/64748b?text=FLY+CAP" class="product-card bg-gray-700 rounded-xl overflow-hidden shadow-xl ring-1 ring-gray-600 transform transition-transform duration-300 hover:scale-[1.03] hover:shadow-indigo-500/30">
+                        <img src="fly cap barx.PNG" alt="Dark blue Barax 'Fly' logo cap" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Barax Fly Cap</h3>
+                            <p class="text-gray-400 text-lg font-bold">R 250.00</p>
+                            <button class="add-to-cart-btn mt-4 w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors duration-300 shadow-md">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-gray-900 border-t border-b border-gray-700">
+            <div class="container mx-auto px-4 text-center">
+                <!-- H2 for major section headers -->
+                <h2 class="text-4xl font-extrabold mb-8 text-white">Our Story & Commitment to Quality</h2>
+                <div class="max-w-4xl mx-auto text-gray-300 text-lg font-light">
+                    <p class="mb-6">Barax Clothing was founded on the principle that style should be both accessible and effortless.
+                         We believe in creating timeless pieces that are not only fashionable but also incredibly comfortable and durable.
+                         Our collections are curated with a focus on clean lines, premium fabrics, and a commitment to sustainable practices.
+                         **Every item in our store is designed and produced with meticulous attention to detail**, ensuring you receive a premium product every time.</p>
+                    <p>We are a brand for those who appreciate quality and design. Every piece we create is a testament to our passion for modern apparel that empowers you to express your unique identity.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-gray-800">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-extrabold mb-8 text-white">Get in Touch with Barax Support</h2>
+                <p class="max-w-xl mx-auto text-lg text-gray-300 mb-10">Have a question or just want to say hi? We'd love to hear from you!</p>
+                <form class="max-w-xl mx-auto space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Your Name" class="bg-gray-700 text-white p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 border border-gray-600" aria-label="Your Name">
+                        <input type="email" placeholder="Your Email" class="bg-gray-700 text-white p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 border border-gray-600" aria-label="Your Email" required>
+                    </div>
+                    <textarea placeholder="Your Message" rows="6" class="w-full bg-gray-700 text-white p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 border border-gray-600" aria-label="Your Message" required></textarea>
+                    <button type="submit" class="w-full bg-indigo-500 text-white py-4 rounded-xl font-semibold text-lg hover:bg-indigo-600 transition-colors duration-300 shadow-lg">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 py-8 border-t border-gray-700">
+        <div class="container mx-auto px-4 text-center text-gray-500">
+            <p>&copy; 2024 BARAX Clothing. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script type="module">
+        // Import necessary Firebase modules from CDN
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Enable Firestore Debug logging
+        setLogLevel('Debug');
+
+        // Global Firebase and App variables
+        let db;
+        let auth;
+        let userId = null;
+        let cartItems = [];
+        let currentGrandTotal = 0;
+        // If items are added before Firebase auth is ready, mark pending so we can sync after sign-in
+        let localPendingChanges = false;
+        
+        // --- MANDATORY GLOBAL VARIABLES FROM CANVAS ENVIRONMENT ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        // __initial_auth_token is handled directly in initializeFirebaseAndAuth
+
+        // --- DOM ELEMENTS ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const cartButton = document.getElementById('cart-button');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCartButton = document.getElementById('close-cart-button');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartGrandTotalDisplay = document.getElementById('cart-grand-total'); 
+        const cartCountDisplay = document.getElementById('cart-count');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const checkoutButton = document.getElementById('checkout-button');
+        const userIdDisplay = document.getElementById('display-user-id');
+        
+        // Checkout Modal Elements
+        const checkoutModal = document.getElementById('checkout-modal');
+        const closeCheckoutButton = document.getElementById('close-checkout-button');
+        const modalGrandTotalDisplay = document.getElementById('modal-grand-total');
+
+        // Card Payment Elements
+        const cardNumberInput = document.getElementById('card-number');
+        const cardExpiryInput = document.getElementById('card-expiry');
+        const cardCvvInput = document.getElementById('card-cvv');
+        const cardNameInput = document.getElementById('card-name');
+        const cardMessage = document.getElementById('card-message');
+        const payByCardButton = document.getElementById('pay-by-card-button');
+        const cardButtonText = document.getElementById('card-button-text');
+        
+        // Message Modal
+        const messageModal = document.getElementById('message-modal');
+        const messageTitle = document.getElementById('message-title');
+        const messageText = document.getElementById('message-text');
+        const messageIcon = document.getElementById('message-icon');
+        const closeMessageButton = document.getElementById('close-message-button');
+
+
+        // --- 1. FIREBASE INITIALIZATION AND AUTHENTICATION ---
+        const initializeFirebaseAndAuth = async () => {
+            try {
+                if (Object.keys(firebaseConfig).length === 0) {
+                    console.error("Firebase config is empty. Cannot initialize.");
+                    return;
+                }
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                const token = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+                // Use the custom token if provided, otherwise sign in anonymously
+                if (token) {
+                    await signInWithCustomToken(auth, token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        userIdDisplay.textContent = userId;
+                        // If the user added items before auth was ready, persist those now
+                        if (localPendingChanges && cartItems.length > 0) {
+                            try {
+                                await updateCartInFirestore(cartItems);
+                                localPendingChanges = false;
+                            } catch (e) {
+                                console.error("Failed to flush local cart to Firestore:", e);
+                            }
+                        }
+                        setupCartListener();
+                    } else {
+                        // This case is unlikely due to anonymous sign-in fallback, but keeps logic clean
+                        userId = null; 
+                        userIdDisplay.textContent = 'Auth Failed';
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error initializing Firebase or signing in:", error);
+            }
+        };
+
+
+        // --- 2. FIRESTORE CART & ORDER OPERATIONS ---
+
+        const getCartDocRef = (uid) => {
+            // Path: /artifacts/{appId}/users/{userId}/cart/current
+            return doc(db, 'artifacts', appId, 'users', uid, 'cart', 'current');
+        };
+        
+        const getOrderDocRef = (uid, orderId) => {
+             // Path: /artifacts/{appId}/users/{userId}/orders/{orderId}
+            return doc(db, 'artifacts', appId, 'users', uid, 'orders', orderId);
+        }
+
+        const setupCartListener = () => {
+            if (!db || !userId) {
+                console.warn("Database or User ID not ready for cart listener.");
+                return;
+            }
+
+            const cartRef = getCartDocRef(userId);
+
+            // Real-time listener for cart changes
+            onSnapshot(cartRef, (doc) => {
+                if (doc.exists()) {
+                    const data = doc.data();
+                    cartItems = data.items || [];
+                } else {
+                    cartItems = [];
+                    // Initialize cart document if it doesn't exist (no early return on failure)
+                    setDoc(cartRef, { items: [] }, { merge: true }).catch(e => console.error("Error initializing cart:", e));
+                }
+                updateCartUI();
+            }, (error) => {
+                console.error("Error listening to cart changes:", error);
+            });
+        };
+
+        const updateCartInFirestore = async (newCart) => {
+            if (!db || !userId) {
+                console.error("Cannot update cart. DB or User ID not initialized.");
+                return;
+            }
+            const cartRef = getCartDocRef(userId);
+            try {
+                // Overwrite the cart items array
+                await setDoc(cartRef, { items: newCart });
+            } catch (error) {
+                console.error("Error writing cart to Firestore:", error);
+                // rethrow so callers can react to persistence failures
+                throw error;
+            }
+        };
+
+        const handleAddToCart = (product) => {
+            // Update local cart immediately so UI reflects user's action
+            const existingItem = cartItems.find(item => item.id === product.id);
+            let newCart;
+
+            if (existingItem) {
+                newCart = cartItems.map(item =>
+                    item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+                );
+            } else {
+                newCart = [...cartItems, { ...product, qty: 1 }];
+            }
+
+            // Update local state and UI right away
+            cartItems = newCart;
+            updateCartUI();
+
+            // If Firebase is ready, persist now; otherwise mark pending so we flush after auth
+            if (db && userId) {
+                updateCartInFirestore(newCart);
+            } else {
+                localPendingChanges = true;
+            }
+        };
+
+        const updateQuantity = (productId, change) => {
+            // Find item and update quantity, filtering out items with quantity <= 0
+            const newCart = cartItems.map(item =>
+                item.id === productId ? { ...item, qty: item.qty + change } : item
+            ).filter(item => item.qty > 0);
+
+            updateCartInFirestore(newCart);
+        };
+
+        const clearCart = async () => {
+            if (!db || !userId) return;
+            const cartRef = getCartDocRef(userId);
+            try {
+                // Set cart items to an empty array
+                await setDoc(cartRef, { items: [] });
+            } catch (error) {
+                console.error("Error clearing cart:", error);
+            }
+        };
+        
+        const generateOrderReference = () => {
+            // Simple 6-digit order reference
+            return `BARAX-${Math.floor(100000 + Math.random() * 900000)}`;
+        };
+
+        const createOrder = async () => {
+            const { subtotal, grandTotal } = calculateTotals();
+            const orderReference = generateOrderReference();
+
+            const orderData = {
+                orderId: orderReference,
+                userId: userId,
+                items: cartItems,
+                subtotal: subtotal,
+                grandTotal: grandTotal,
+                // Since delivery is removed, assume the status is ready for collection/digital access
+                status: 'PAID_AND_CONFIRMED', 
+                createdAt: new Date().toISOString(),
+                paymentMethod: 'Credit Card', 
+            };
+
+            try {
+                const orderRef = getOrderDocRef(userId, orderReference);
+                await setDoc(orderRef, orderData);
+                return { success: true, orderRef: orderReference };
+            } catch (error) {
+                console.error("Error creating order:", error);
+                return { success: false, error: error };
+            }
+        };
+
+
+        // --- 3. UI RENDERING AND EVENTS ---
+
+        const calculateTotals = () => {
+            let subtotal = 0;
+            let totalItems = 0;
+
+            cartItems.forEach(item => {
+                subtotal += item.price * item.qty;
+                totalItems += item.qty;
+            });
+            
+            // GRAND TOTAL = SUBTOTAL (since delivery is removed)
+            const grandTotal = subtotal;
+            currentGrandTotal = grandTotal; 
+            
+            return { subtotal, totalItems, grandTotal };
+        };
+
+        const updateCartUI = () => {
+            cartItemsContainer.innerHTML = '';
+            const { totalItems, grandTotal } = calculateTotals();
+
+            if (cartItems.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                checkoutButton.disabled = true;
+                checkoutButton.textContent = 'Add items to proceed';
+            } else {
+                emptyCartMessage.classList.add('hidden');
+                checkoutButton.disabled = false;
+                checkoutButton.textContent = 'Proceed to Checkout';
+
+                cartItems.forEach(item => {
+                    const itemTotal = item.price * item.qty;
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex items-center space-x-4 p-3 bg-gray-700 rounded-lg shadow-inner';
+                    itemElement.innerHTML = `
+                        <img src="${item.imgUrl}" alt="Thumbnail of ${item.name}" onerror="this.onerror=null;this.src='https://placehold.co/60x60/374151/f3f4f6?text=Item';" class="w-16 h-16 object-cover rounded-md flex-shrink-0">
+                        <div class="flex-grow">
+                            <h4 class="text-sm font-semibold text-white">${item.name}</h4>
+                            <p class="text-xs text-gray-400">R ${item.price.toFixed(2)} x ${item.qty}</p>
+                            <p class="text-sm font-bold text-indigo-300">R ${itemTotal.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-2 flex-shrink-0">
+                            <button data-id="${item.id}" data-change="-1" class="qty-btn text-gray-400 hover:text-red-400 p-1 rounded-full border border-gray-600 transition-colors duration-150" aria-label="Decrease quantity of ${item.name}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                            </button>
+                            <span class="text-sm font-medium text-white">${item.qty}</span>
+                            <button data-id="${item.id}" data-change="1" class="qty-btn text-gray-400 hover:text-green-400 p-1 rounded-full border border-gray-600 transition-colors duration-150" aria-label="Increase quantity of ${item.name}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                            </button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+            }
+
+            // Update totals and count
+            cartGrandTotalDisplay.textContent = `R ${grandTotal.toFixed(2)}`;
+            cartCountDisplay.textContent = totalItems;
+
+            // Update modal UI
+            modalGrandTotalDisplay.textContent = `R ${grandTotal.toFixed(2)}`;
+            payByCardButton.disabled = grandTotal === 0;
+            cardButtonText.textContent = `Pay R ${grandTotal.toFixed(2)}`;
+        };
+        
+        const showMessageModal = (isSuccess, title, text) => {
+            messageTitle.textContent = title;
+            messageText.textContent = text;
+            if (isSuccess) {
+                messageIcon.classList.remove('text-red-500');
+                messageIcon.classList.add('text-green-500');
+                // Success Checkmark
+                messageIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>`;
+            } else {
+                messageIcon.classList.remove('text-green-500');
+                messageIcon.classList.add('text-red-500');
+                // Failure X
+                messageIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>`;
+            }
+            messageModal.classList.remove('hidden');
+        };
+
+        // --- 4. PAYMENT PROCESSING (SIMULATED) ---
+
+        const validateCardInputs = () => {
+            const num = cardNumberInput.value.replace(/\s/g, ''); 
+            const exp = cardExpiryInput.value;
+            const cvv = cardCvvInput.value;
+            const name = cardNameInput.value;
+
+            if (name.length < 3) return { valid: false, message: "Please enter cardholder name." };
+            if (num.length !== 16 || isNaN(num)) return { valid: false, message: "Card number must be 16 digits." };
+            if (!/^\d{2}\/\d{2}$/.test(exp)) return { valid: false, message: "Invalid expiry format (MM/YY)." };
+            if (cvv.length < 3 || cvv.length > 4 || isNaN(cvv)) return { valid: false, message: "CVV must be 3 or 4 digits." };
+            
+            return { valid: true };
+        };
+
+        const handleCardPayment = async () => {
+            const validation = validateCardInputs();
+            if (!validation.valid) {
+                cardMessage.textContent = validation.message;
+                return;
+            }
+            
+            cardMessage.textContent = 'Processing payment, please wait...';
+            cardMessage.classList.remove('text-red-400');
+            cardMessage.classList.add('text-indigo-400');
+            payByCardButton.disabled = true;
+
+            // Simulate a network delay for payment gateway (1.5 seconds)
+            await new Promise(resolve => setTimeout(resolve, 1500)); 
+
+            // 80% success rate simulation
+            const isSuccess = Math.random() < 0.8; 
+
+            if (isSuccess) {
+                const orderResult = await createOrder(); // Finalize order
+                if (orderResult.success) {
+                    checkoutModal.classList.add('hidden');
+                    showMessageModal(true, 'Payment Successful!', `Your order ${orderResult.orderRef} is confirmed. Thank you!`);
+                    await clearCart(); // Clear cart after successful order
+                } else {
+                    cardMessage.textContent = 'Order failed to save to database. Please try again.';
+                    cardMessage.classList.add('text-red-400');
+                }
+            } else {
+                checkoutModal.classList.add('hidden');
+                showMessageModal(false, 'Payment Failed', 'Transaction declined. Please check your card details or try a different method.');
+            }
+
+            payByCardButton.disabled = false;
+            cardMessage.classList.remove('text-indigo-400');
+            cardMessage.textContent = ''; // Clear message after attempt
+        };
+
+        // --- 5. EVENT LISTENERS SETUP ---
+        
+        // Mobile Menu Toggle
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cart Sidebar Visibility
+        cartButton.addEventListener('click', () => {
+            cartSidebar.classList.add('open');
+        });
+        closeCartButton.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+        });
+
+        // Add to Cart Buttons
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const card = e.target.closest('.product-card');
+                if (!card) return;
+                const product = {
+                    id: parseInt(card.dataset.productId),
+                    name: card.dataset.name,
+                    price: parseFloat(card.dataset.price),
+                    imgUrl: card.dataset.imgUrl
+                };
+                handleAddToCart(product);
+                // Open the cart sidebar so the user sees the added item immediately
+                cartSidebar.classList.add('open');
+            });
+        });
+
+        // Quantity buttons (delegated listener)
+        cartItemsContainer.addEventListener('click', (e) => {
+            const button = e.target.closest('.qty-btn');
+            if (button) {
+                const productId = parseInt(button.dataset.id);
+                const change = parseInt(button.dataset.change);
+                updateQuantity(productId, change);
+            }
+        });
+        
+        // Checkout Button - Opens the main checkout modal
+        checkoutButton.addEventListener('click', () => {
+            // Allow opening checkout to enter cart/payment details even if auth isn't ready.
+            if (cartItems.length === 0) return;
+
+            // Make sure UI and totals are current
+            updateCartUI();
+
+            // Close cart sidebar and open the checkout modal
+            cartSidebar.classList.remove('open');
+            checkoutModal.classList.remove('hidden');
+
+            // Reset any previous card messages and inputs for a fresh start
+            cardMessage.textContent = '';
+            cardMessage.classList.remove('text-indigo-400', 'text-red-400');
+            cardNameInput.value = '';
+            cardNumberInput.value = '';
+            cardExpiryInput.value = '';
+            cardCvvInput.value = '';
+
+            // Ensure the Pay button matches the latest total (updateCartUI already sets this)
+            payByCardButton.disabled = currentGrandTotal === 0;
+
+            // Focus the first input after the modal animation completes so user can start typing
+            setTimeout(() => {
+                cardNameInput.focus();
+                cardNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 120);
+        });
+
+        // Checkout Modal Close
+        closeCheckoutButton.addEventListener('click', () => {
+            checkoutModal.classList.add('hidden');
+            cardMessage.textContent = ''; // Clear message on close
+        });
+
+        // Card Pay Button
+        payByCardButton.addEventListener('click', handleCardPayment);
+
+        // Close Success/Failure Message Modal
+        closeMessageButton.addEventListener('click', () => {
+            messageModal.classList.add('hidden');
+        });
+        
+        // Card Number Input Formatting (adds spaces every 4 digits)
+        cardNumberInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+            value = value.slice(0, 16);
+            e.target.value = value.match(/.{1,4}/g)?.join(' ') || '';
+        });
+
+        // Card Expiry Input Formatting (adds slash)
+        cardExpiryInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + (value.length > 2 ? '/' : '') + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // --- 6. INITIALIZATION CALL ---
+        initializeFirebaseAndAuth();
+
+    </script>
+</body>
+</html>
